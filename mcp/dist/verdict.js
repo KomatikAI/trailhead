@@ -12,13 +12,13 @@ const SEVERITY_PENALTY = {
 };
 export const VerdictPenaltySchema = z.object({
     total_score: z.number().min(0),
-    factor_scores: z.record(z.number().min(0)),
+    factor_scores: z.record(z.string(), z.number().min(0)),
     semantics: z.literal(PENALTY_SEMANTICS),
 });
 export const VerdictRiskSchema = z.object({
     score: z.number().min(0).max(100),
     semantics: z.literal(RISK_SEMANTICS),
-    factors: z.record(z.number().min(0).max(100)),
+    factors: z.record(z.string(), z.number().min(0).max(100)),
 });
 export const VerdictTrustProfileSchema = z.object({
     shadow: z.boolean().optional(),
@@ -27,7 +27,7 @@ export const VerdictTrustProfileSchema = z.object({
     profile: z.enum(["fast-track", "standard", "probation"]).optional(),
     strictness: z.enum(["baseline", "elevated", "strict"]),
     reason: z.string(),
-    factors: z.record(z.number()).optional(),
+    factors: z.record(z.string(), z.number()).optional(),
 });
 export const VerdictRemediationSchema = z.object({
     loop_round: z.number().int().min(0).optional(),

@@ -4,7 +4,7 @@ export const HealthCheckResult = z.object({
     target: z.string(),
     status: GateDecision,
     latencyMs: z.number(),
-    detail: z.record(z.unknown()).optional(),
+    detail: z.record(z.string(), z.unknown()).optional(),
 });
 export const RiskFactor = z.object({
     type: z.enum([
@@ -27,7 +27,7 @@ export const RiskFactor = z.object({
         "cross_repo_impact",
     ]),
     score: z.number().min(0).max(100),
-    detail: z.record(z.unknown()).optional(),
+    detail: z.record(z.string(), z.unknown()).optional(),
 });
 export const PrProvenance = z.object({
     type: z.enum([
@@ -198,7 +198,7 @@ export const PolicyOverrideAudit = z.object({
     // Optional, not defaulted: audits stored before ADR-011 carry no scope and
     // must keep parsing as the pre-ADR-011 (full) override they actually were.
     scope: OverrideScope.optional(),
-    changes: PolicyOverrideChanges.default({}),
+    changes: PolicyOverrideChanges.prefault({}),
     preOverrideDecision: GateDecision.optional(),
     preOverrideReleaseReady: z.boolean().optional(),
     preOverrideReasons: z.array(z.string()).optional(),
@@ -330,7 +330,7 @@ export const GateEvaluation = z.object({
         reason: z.string(),
         score: z.number().min(0).max(1).optional(),
         profile: z.enum(["fast-track", "standard", "probation"]).optional(),
-        factors: z.record(z.number()).optional(),
+        factors: z.record(z.string(), z.number()).optional(),
     })
         .optional(),
     policyOverride: PolicyOverrideAudit.optional(),
@@ -413,7 +413,7 @@ export const SecurityConfig = z.object({
 });
 export const CanaryConfig = z.object({
     webhook_type: z.enum(["vercel", "generic"]).default("vercel"),
-    field_map: z.record(z.string()).optional(),
+    field_map: z.record(z.string(), z.string()).optional(),
     rollback_on_failure: z.boolean().default(false),
 });
 export const RiskProfileMatch = z.object({
@@ -425,7 +425,7 @@ export const RiskProfileMatch = z.object({
 export const RiskProfile = z.object({
     name: z.string().optional(),
     match: RiskProfileMatch,
-    weights: z.record(z.number().min(0).max(10)).default({}),
+    weights: z.record(z.string(), z.number().min(0).max(10)).prefault({}),
 });
 export const ContextMatch = z.object({
     base_branch: z.array(z.string()).default([]),
@@ -458,8 +458,8 @@ export const TrailheadContext = z.object({
         risk: z.number().min(0).max(100).optional(),
         warn: z.number().min(0).max(100).optional(),
     })
-        .default({}),
-    ci: ContextCiConfig.default({}),
+        .prefault({}),
+    ci: ContextCiConfig.prefault({}),
     input_relevance: z.array(InputRelevanceEntry).default([]),
     availability: AvailabilityStance.optional(),
 });
@@ -486,7 +486,7 @@ export const RiskPathProfileConfig = z.object({
             .array(z.enum(["file_count", "code_churn"]))
             .default(["file_count", "code_churn"]),
     })
-        .default({}),
+        .prefault({}),
 });
 export const OverrideConfig = z.object({
     enabled: z.boolean().default(true),
@@ -536,7 +536,7 @@ export const SubmissionConfig = z.object({
     /** Extra slug-only regex sources (merged with product defaults). */
     slug_only_patterns: z.array(z.string()).optional(),
     /** Per-detector policy overrides (enable/severity/file scope). */
-    detectors: z.record(SubmissionDetectorPolicyEntry).optional(),
+    detectors: z.record(z.string(), SubmissionDetectorPolicyEntry).optional(),
     /** contract_integrity (ADR-010): cross-repo catalog resolution. */
     contract_integrity: z
         .object({
@@ -547,7 +547,7 @@ export const SubmissionConfig = z.object({
         /** entity name → "owner/repo" that should publish it. Resolution registry
          * for the cross-repo PR opener: a dangling consumesApis/dependsOn ref whose
          * name is mapped here triggers a declaration PR in the owning repo. */
-        api_owners: z.record(z.string()).optional(),
+        api_owners: z.record(z.string(), z.string()).optional(),
         /** Path to a catalog index JSON with an `owners` map; merged with api_owners
          * (inline api_owners wins). Usually the same file as catalog_index_path. */
         api_owners_path: z.string().optional(),
@@ -566,7 +566,7 @@ export const SubmissionConfig = z.object({
 });
 export const RepoConfig = z.object({
     schema_version: z.number().int().positive().default(1),
-    gate: GateConfig.default({}),
+    gate: GateConfig.prefault({}),
     risk: RiskPathProfileConfig.optional(),
     remediation: RemediationConfig.optional(),
     override: OverrideConfig.optional(),
@@ -579,21 +579,21 @@ export const RepoConfig = z.object({
         medium: z.array(z.string()).default([]),
         low: z.array(z.string()).default([]),
     })
-        .default({}),
-    weights: z.record(z.number().min(0).max(10)).default({}),
+        .prefault({}),
+    weights: z.record(z.string(), z.number().min(0).max(10)).prefault({}),
     profiles: z.array(RiskProfile).default([]),
     thresholds: z
         .object({
         risk: z.number().min(0).max(100).optional(),
         warn: z.number().min(0).max(100).optional(),
     })
-        .default({}),
+        .prefault({}),
     ignore: z.array(z.string()).default([]),
     freeze: z.array(FreezeWindow).default([]),
-    environments: z.record(EnvironmentConfig).default({}),
-    services: z.record(ServiceMapping).default({}),
-    consumer_registry: z.record(ServiceConsumerRef).default({}),
-    security: SecurityConfig.default({}),
+    environments: z.record(z.string(), EnvironmentConfig).prefault({}),
+    services: z.record(z.string(), ServiceMapping).prefault({}),
+    consumer_registry: z.record(z.string(), ServiceConsumerRef).prefault({}),
+    security: SecurityConfig.prefault({}),
     canary: CanaryConfig.optional(),
     escalation: z
         .object({
@@ -601,7 +601,7 @@ export const RepoConfig = z.object({
         acknowledge_sla_minutes: z.number().int().min(1).default(30),
         resolve_sla_minutes: z.number().int().min(1).default(240),
     })
-        .default({}),
+        .prefault({}),
     policies: z
         .object({
         agent_prs: z
@@ -619,7 +619,7 @@ export const RepoConfig = z.object({
             sensitive_paths: z.array(z.string()).default([]),
             strict_on_unknown_provenance: z.boolean().default(true),
         })
-            .default({}),
+            .prefault({}),
         session_correlation: z
             .object({
             enabled: z.boolean().default(false),
@@ -627,33 +627,33 @@ export const RepoConfig = z.object({
             window_minutes: z.number().int().min(5).default(60),
             mode: z.enum(["warn", "block"]).default("warn"),
         })
-            .default({}),
+            .prefault({}),
         ci_integrity: z
             .object({
             enabled: z.boolean().default(true),
             mode: z.enum(["warn", "block"]).default("block"),
         })
-            .default({}),
+            .prefault({}),
         workflow_security: z
             .object({
             enabled: z.boolean().default(true),
             mode: z.enum(["warn", "block"]).default("block"),
             allow_unpinned_actions: z.array(z.string()).default([]),
         })
-            .default({}),
+            .prefault({}),
         prompt_injection: z
             .object({
             enabled: z.boolean().default(true),
             mode: z.enum(["warn", "block"]).default("block"),
         })
-            .default({}),
+            .prefault({}),
         supply_chain: z
             .object({
             enabled: z.boolean().default(true),
             mode: z.enum(["warn", "block"]).default("warn"),
             force_score_on_critical: z.number().min(0).max(100).default(80),
         })
-            .default({}),
+            .prefault({}),
         pr_scope: z
             .object({
             enabled: z.boolean().default(true),
@@ -672,20 +672,20 @@ export const RepoConfig = z.object({
             }))
                 .default([]),
         })
-            .default({}),
+            .prefault({}),
         duplicate_logic: z
             .object({
             enabled: z.boolean().default(true),
             mode: z.enum(["warn", "block"]).default("warn"),
         })
-            .default({}),
+            .prefault({}),
         cross_repo_impact: z
             .object({
             enabled: z.boolean().default(true),
             mode: z.enum(["warn", "block"]).default("warn"),
             consumer_registry_path: z.string().optional(),
         })
-            .default({}),
+            .prefault({}),
         // GATE-3 (2b): escalate a critical sensitive_files change OUT of the risk
         // average. Default mode "warn" (soak) — flip to "block" per repo when ready.
         sensitive_files: z
@@ -694,7 +694,7 @@ export const RepoConfig = z.object({
             mode: z.enum(["warn", "block"]).default("warn"),
             threshold: z.number().min(0).max(100).default(100),
         })
-            .default({}),
+            .prefault({}),
         // GATE-3: per-severity penalty points added to the weighted risk score
         // for each risk factor at that severity (applyRiskFactorSeverityPenalties).
         // Opt-in: penalties apply only when enabled=true, so shipping the feature
@@ -709,5 +709,5 @@ export const RepoConfig = z.object({
         })
             .optional(),
     })
-        .default({}),
+        .prefault({}),
 });

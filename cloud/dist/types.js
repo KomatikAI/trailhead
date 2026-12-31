@@ -10,9 +10,9 @@ export const EvaluationPayload = z
     riskScore: z.number().min(0).max(100),
     sizeScore: z.number().min(0).max(100).optional(),
     gateDecision: GateDecision,
-    healthChecks: z.array(z.record(z.unknown())).default([]),
-    riskFactors: z.array(z.record(z.unknown())).default([]),
-    sizeFactors: z.array(z.record(z.unknown())).optional(),
+    healthChecks: z.array(z.record(z.string(), z.unknown())).default([]),
+    riskFactors: z.array(z.record(z.string(), z.unknown())).default([]),
+    sizeFactors: z.array(z.record(z.string(), z.unknown())).optional(),
     files: z.array(z.string()).optional(),
     evaluationMs: z.number(),
     reportUrl: z.string().url().optional(),
@@ -20,8 +20,8 @@ export const EvaluationPayload = z
     releaseReady: z.boolean().optional(),
     releaseReadyReasons: z.array(z.string()).optional(),
     gateMode: z.string().optional(),
-    ci: z.record(z.unknown()).optional(),
-    context: z.record(z.unknown()).optional(),
+    ci: z.record(z.string(), z.unknown()).optional(),
+    context: z.record(z.string(), z.unknown()).optional(),
 })
     .passthrough();
 export const DeployEventPayload = z.object({
