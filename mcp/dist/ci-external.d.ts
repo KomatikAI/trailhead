@@ -1,66 +1,49 @@
 import { z } from "zod";
 import { type CiManifest as CiManifestType } from "./ci-manifest.js";
-export declare const CiExternalSource: z.ZodEnum<["generic", "gitlab", "circleci", "webhook"]>;
+export declare const CiExternalSource: z.ZodEnum<{
+    generic: "generic";
+    gitlab: "gitlab";
+    circleci: "circleci";
+    webhook: "webhook";
+}>;
 export type CiExternalSource = z.infer<typeof CiExternalSource>;
 /** Webhook payload for non-GitHub CI status (E17.3). Jobs reuse ci-manifest job shape. */
 export declare const CiExternalWebhook: z.ZodObject<{
     schema_version: z.ZodLiteral<1>;
     commit_sha: z.ZodString;
     repo: z.ZodOptional<z.ZodString>;
-    source: z.ZodDefault<z.ZodEnum<["generic", "gitlab", "circleci", "webhook"]>>;
+    source: z.ZodDefault<z.ZodEnum<{
+        generic: "generic";
+        gitlab: "gitlab";
+        circleci: "circleci";
+        webhook: "webhook";
+    }>>;
     generated_at: z.ZodOptional<z.ZodString>;
     workflow: z.ZodOptional<z.ZodString>;
     run_id: z.ZodOptional<z.ZodNumber>;
     jobs: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        outcome: z.ZodEnum<["ran", "passed", "skipped", "failed", "pending", "cancelled"]>;
-        reason: z.ZodOptional<z.ZodEnum<["paths-filter", "paths-ignore", "manual", "condition", "concurrency", "workflow_dispatch", "other"]>>;
+        outcome: z.ZodEnum<{
+            ran: "ran";
+            passed: "passed";
+            skipped: "skipped";
+            failed: "failed";
+            pending: "pending";
+            cancelled: "cancelled";
+        }>;
+        reason: z.ZodOptional<z.ZodEnum<{
+            "paths-filter": "paths-filter";
+            "paths-ignore": "paths-ignore";
+            manual: "manual";
+            condition: "condition";
+            concurrency: "concurrency";
+            workflow_dispatch: "workflow_dispatch";
+            other: "other";
+        }>>;
         check_run_id: z.ZodOptional<z.ZodNumber>;
         details_url: z.ZodOptional<z.ZodString>;
-    }, "strip", z.ZodTypeAny, {
-        outcome: "ran" | "passed" | "skipped" | "failed" | "pending" | "cancelled";
-        name: string;
-        reason?: "paths-filter" | "paths-ignore" | "manual" | "condition" | "concurrency" | "workflow_dispatch" | "other" | undefined;
-        check_run_id?: number | undefined;
-        details_url?: string | undefined;
-    }, {
-        outcome: "ran" | "passed" | "skipped" | "failed" | "pending" | "cancelled";
-        name: string;
-        reason?: "paths-filter" | "paths-ignore" | "manual" | "condition" | "concurrency" | "workflow_dispatch" | "other" | undefined;
-        check_run_id?: number | undefined;
-        details_url?: string | undefined;
-    }>, "many">;
-}, "strip", z.ZodTypeAny, {
-    schema_version: 1;
-    commit_sha: string;
-    jobs: {
-        outcome: "ran" | "passed" | "skipped" | "failed" | "pending" | "cancelled";
-        name: string;
-        reason?: "paths-filter" | "paths-ignore" | "manual" | "condition" | "concurrency" | "workflow_dispatch" | "other" | undefined;
-        check_run_id?: number | undefined;
-        details_url?: string | undefined;
-    }[];
-    source: "generic" | "gitlab" | "circleci" | "webhook";
-    generated_at?: string | undefined;
-    workflow?: string | undefined;
-    run_id?: number | undefined;
-    repo?: string | undefined;
-}, {
-    schema_version: 1;
-    commit_sha: string;
-    jobs: {
-        outcome: "ran" | "passed" | "skipped" | "failed" | "pending" | "cancelled";
-        name: string;
-        reason?: "paths-filter" | "paths-ignore" | "manual" | "condition" | "concurrency" | "workflow_dispatch" | "other" | undefined;
-        check_run_id?: number | undefined;
-        details_url?: string | undefined;
-    }[];
-    generated_at?: string | undefined;
-    workflow?: string | undefined;
-    run_id?: number | undefined;
-    source?: "generic" | "gitlab" | "circleci" | "webhook" | undefined;
-    repo?: string | undefined;
-}>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
 export type CiExternalWebhook = z.infer<typeof CiExternalWebhook>;
 export declare function parseCiExternalWebhook(raw: unknown): CiExternalWebhook;
 export declare function externalStatusToManifest(payload: CiExternalWebhook): CiManifestType;

@@ -452,6 +452,35 @@ contexts:
     expect(parsed.data.contexts).toEqual([]);
   });
 
+  it("applies nested policy defaults whether a section is absent or explicitly empty", () => {
+    const empty = RepoConfig.parse({});
+    for (const policies of [{}, { agent_prs: {} }]) {
+      const parsed = RepoConfig.parse({
+        policies,
+        escalation: {},
+        security: {},
+        gate: {},
+      });
+      expect(parsed).toEqual(empty);
+      expect(parsed.policies.agent_prs).toMatchObject({
+        enabled: false,
+        required_approvals: 1,
+        strict_on_unknown_provenance: true,
+      });
+      expect(parsed.escalation.acknowledge_sla_minutes).toBe(30);
+    }
+  });
+
+  it("keeps custom weights and validates the value under every named key", () => {
+    const weights = { code_churn: 0, sensitive_files: 2.5 };
+    expect(RepoConfig.parse({ weights }).weights).toEqual(weights);
+    for (const value of [11, -1, "2.5", null]) {
+      expect(
+        RepoConfig.safeParse({ weights: { ...weights, added: value } }).success,
+      ).toBe(false);
+    }
+  });
+
   it("parses custom auth helpers and explicit retired routes", () => {
     const parsed = parseRepoConfigContent(`schema_version: 2
 submission:

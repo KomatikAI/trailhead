@@ -16,31 +16,13 @@ export declare const PenaltyQualitySignalSchema: z.ZodObject<{
     stdDev: z.ZodNumber;
     cleanRate: z.ZodNumber;
     sampleCount: z.ZodNumber;
-}, "strip", z.ZodTypeAny, {
-    mean: number;
-    stdDev: number;
-    cleanRate: number;
-    sampleCount: number;
-}, {
-    mean: number;
-    stdDev: number;
-    cleanRate: number;
-    sampleCount: number;
-}>;
+}, z.core.$strip>;
 export type PenaltyQualitySignal = z.infer<typeof PenaltyQualitySignalSchema>;
 export declare const TrustFeedbackCountsSchema: z.ZodObject<{
     ciFailures: z.ZodOptional<z.ZodNumber>;
     reverts: z.ZodOptional<z.ZodNumber>;
     humanReview: z.ZodOptional<z.ZodNumber>;
-}, "strip", z.ZodTypeAny, {
-    ciFailures?: number | undefined;
-    reverts?: number | undefined;
-    humanReview?: number | undefined;
-}, {
-    ciFailures?: number | undefined;
-    reverts?: number | undefined;
-    humanReview?: number | undefined;
-}>;
+}, z.core.$strip>;
 export type TrustFeedbackCounts = z.infer<typeof TrustFeedbackCountsSchema>;
 export declare const AgentTrustMetricsSchema: z.ZodObject<{
     evaluations: z.ZodNumber;
@@ -49,75 +31,19 @@ export declare const AgentTrustMetricsSchema: z.ZodObject<{
     humanReviewRequiredCount: z.ZodDefault<z.ZodNumber>;
     policyViolationCount: z.ZodDefault<z.ZodNumber>;
     sensitivePathViolationCount: z.ZodDefault<z.ZodNumber>;
-    remediationRoundsToReady: z.ZodDefault<z.ZodArray<z.ZodNumber, "many">>;
+    remediationRoundsToReady: z.ZodDefault<z.ZodArray<z.ZodNumber>>;
     penaltyQuality: z.ZodOptional<z.ZodObject<{
         mean: z.ZodNumber;
         stdDev: z.ZodNumber;
         cleanRate: z.ZodNumber;
         sampleCount: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        mean: number;
-        stdDev: number;
-        cleanRate: number;
-        sampleCount: number;
-    }, {
-        mean: number;
-        stdDev: number;
-        cleanRate: number;
-        sampleCount: number;
-    }>>;
+    }, z.core.$strip>>;
     feedback: z.ZodOptional<z.ZodObject<{
         ciFailures: z.ZodOptional<z.ZodNumber>;
         reverts: z.ZodOptional<z.ZodNumber>;
         humanReview: z.ZodOptional<z.ZodNumber>;
-    }, "strip", z.ZodTypeAny, {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    }, {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    evaluations: number;
-    releaseReadyCount: number;
-    revertCount: number;
-    humanReviewRequiredCount: number;
-    policyViolationCount: number;
-    sensitivePathViolationCount: number;
-    remediationRoundsToReady: number[];
-    penaltyQuality?: {
-        mean: number;
-        stdDev: number;
-        cleanRate: number;
-        sampleCount: number;
-    } | undefined;
-    feedback?: {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    } | undefined;
-}, {
-    evaluations: number;
-    releaseReadyCount?: number | undefined;
-    revertCount?: number | undefined;
-    humanReviewRequiredCount?: number | undefined;
-    policyViolationCount?: number | undefined;
-    sensitivePathViolationCount?: number | undefined;
-    remediationRoundsToReady?: number[] | undefined;
-    penaltyQuality?: {
-        mean: number;
-        stdDev: number;
-        cleanRate: number;
-        sampleCount: number;
-    } | undefined;
-    feedback?: {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    } | undefined;
-}>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
 export type AgentTrustMetrics = z.infer<typeof AgentTrustMetricsSchema>;
 export declare const ScoreDistributionSchema: z.ZodObject<{
     count: z.ZodNumber;
@@ -126,32 +52,12 @@ export declare const ScoreDistributionSchema: z.ZodObject<{
     min: z.ZodNumber;
     max: z.ZodNumber;
     hasVariance: z.ZodBoolean;
-}, "strip", z.ZodTypeAny, {
-    mean: number;
-    stdDev: number;
-    count: number;
-    min: number;
-    max: number;
-    hasVariance: boolean;
-}, {
-    mean: number;
-    stdDev: number;
-    count: number;
-    min: number;
-    max: number;
-    hasVariance: boolean;
-}>;
+}, z.core.$strip>;
 export type ScoreDistribution = z.infer<typeof ScoreDistributionSchema>;
 export declare const AgentTrustColdStartSchema: z.ZodObject<{
     emitTrust: z.ZodBoolean;
     reason: z.ZodNullable<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    emitTrust: boolean;
-    reason: string | null;
-}, {
-    emitTrust: boolean;
-    reason: string | null;
-}>;
+}, z.core.$strip>;
 export type AgentTrustColdStart = z.infer<typeof AgentTrustColdStartSchema>;
 export declare const AgentTrustEnvelopeSchema: z.ZodObject<{
     schema: z.ZodLiteral<"trailhead.agent_trust_metrics.v1">;
@@ -165,85 +71,23 @@ export declare const AgentTrustEnvelopeSchema: z.ZodObject<{
         humanReviewRequiredCount: z.ZodDefault<z.ZodNumber>;
         policyViolationCount: z.ZodDefault<z.ZodNumber>;
         sensitivePathViolationCount: z.ZodDefault<z.ZodNumber>;
-        remediationRoundsToReady: z.ZodDefault<z.ZodArray<z.ZodNumber, "many">>;
+        remediationRoundsToReady: z.ZodDefault<z.ZodArray<z.ZodNumber>>;
         penaltyQuality: z.ZodOptional<z.ZodObject<{
             mean: z.ZodNumber;
             stdDev: z.ZodNumber;
             cleanRate: z.ZodNumber;
             sampleCount: z.ZodNumber;
-        }, "strip", z.ZodTypeAny, {
-            mean: number;
-            stdDev: number;
-            cleanRate: number;
-            sampleCount: number;
-        }, {
-            mean: number;
-            stdDev: number;
-            cleanRate: number;
-            sampleCount: number;
-        }>>;
+        }, z.core.$strip>>;
         feedback: z.ZodOptional<z.ZodObject<{
             ciFailures: z.ZodOptional<z.ZodNumber>;
             reverts: z.ZodOptional<z.ZodNumber>;
             humanReview: z.ZodOptional<z.ZodNumber>;
-        }, "strip", z.ZodTypeAny, {
-            ciFailures?: number | undefined;
-            reverts?: number | undefined;
-            humanReview?: number | undefined;
-        }, {
-            ciFailures?: number | undefined;
-            reverts?: number | undefined;
-            humanReview?: number | undefined;
-        }>>;
-    }, "strip", z.ZodTypeAny, {
-        evaluations: number;
-        releaseReadyCount: number;
-        revertCount: number;
-        humanReviewRequiredCount: number;
-        policyViolationCount: number;
-        sensitivePathViolationCount: number;
-        remediationRoundsToReady: number[];
-        penaltyQuality?: {
-            mean: number;
-            stdDev: number;
-            cleanRate: number;
-            sampleCount: number;
-        } | undefined;
-        feedback?: {
-            ciFailures?: number | undefined;
-            reverts?: number | undefined;
-            humanReview?: number | undefined;
-        } | undefined;
-    }, {
-        evaluations: number;
-        releaseReadyCount?: number | undefined;
-        revertCount?: number | undefined;
-        humanReviewRequiredCount?: number | undefined;
-        policyViolationCount?: number | undefined;
-        sensitivePathViolationCount?: number | undefined;
-        remediationRoundsToReady?: number[] | undefined;
-        penaltyQuality?: {
-            mean: number;
-            stdDev: number;
-            cleanRate: number;
-            sampleCount: number;
-        } | undefined;
-        feedback?: {
-            ciFailures?: number | undefined;
-            reverts?: number | undefined;
-            humanReview?: number | undefined;
-        } | undefined;
-    }>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
     cold_start: z.ZodObject<{
         emitTrust: z.ZodBoolean;
         reason: z.ZodNullable<z.ZodString>;
-    }, "strip", z.ZodTypeAny, {
-        emitTrust: boolean;
-        reason: string | null;
-    }, {
-        emitTrust: boolean;
-        reason: string | null;
-    }>;
+    }, z.core.$strip>;
     distribution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         count: z.ZodNumber;
         mean: z.ZodNumber;
@@ -251,119 +95,13 @@ export declare const AgentTrustEnvelopeSchema: z.ZodObject<{
         min: z.ZodNumber;
         max: z.ZodNumber;
         hasVariance: z.ZodBoolean;
-    }, "strip", z.ZodTypeAny, {
-        mean: number;
-        stdDev: number;
-        count: number;
-        min: number;
-        max: number;
-        hasVariance: boolean;
-    }, {
-        mean: number;
-        stdDev: number;
-        count: number;
-        min: number;
-        max: number;
-        hasVariance: boolean;
-    }>>>;
+    }, z.core.$strip>>>;
     feedback: z.ZodOptional<z.ZodObject<{
         ciFailures: z.ZodOptional<z.ZodNumber>;
         reverts: z.ZodOptional<z.ZodNumber>;
         humanReview: z.ZodOptional<z.ZodNumber>;
-    }, "strip", z.ZodTypeAny, {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    }, {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    schema: "trailhead.agent_trust_metrics.v1";
-    agent_id: string;
-    collected_at: string;
-    window_days: number;
-    trust: {
-        evaluations: number;
-        releaseReadyCount: number;
-        revertCount: number;
-        humanReviewRequiredCount: number;
-        policyViolationCount: number;
-        sensitivePathViolationCount: number;
-        remediationRoundsToReady: number[];
-        penaltyQuality?: {
-            mean: number;
-            stdDev: number;
-            cleanRate: number;
-            sampleCount: number;
-        } | undefined;
-        feedback?: {
-            ciFailures?: number | undefined;
-            reverts?: number | undefined;
-            humanReview?: number | undefined;
-        } | undefined;
-    } | null;
-    cold_start: {
-        emitTrust: boolean;
-        reason: string | null;
-    };
-    feedback?: {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    } | undefined;
-    distribution?: {
-        mean: number;
-        stdDev: number;
-        count: number;
-        min: number;
-        max: number;
-        hasVariance: boolean;
-    } | null | undefined;
-}, {
-    schema: "trailhead.agent_trust_metrics.v1";
-    agent_id: string;
-    collected_at: string;
-    window_days: number;
-    trust: {
-        evaluations: number;
-        releaseReadyCount?: number | undefined;
-        revertCount?: number | undefined;
-        humanReviewRequiredCount?: number | undefined;
-        policyViolationCount?: number | undefined;
-        sensitivePathViolationCount?: number | undefined;
-        remediationRoundsToReady?: number[] | undefined;
-        penaltyQuality?: {
-            mean: number;
-            stdDev: number;
-            cleanRate: number;
-            sampleCount: number;
-        } | undefined;
-        feedback?: {
-            ciFailures?: number | undefined;
-            reverts?: number | undefined;
-            humanReview?: number | undefined;
-        } | undefined;
-    } | null;
-    cold_start: {
-        emitTrust: boolean;
-        reason: string | null;
-    };
-    feedback?: {
-        ciFailures?: number | undefined;
-        reverts?: number | undefined;
-        humanReview?: number | undefined;
-    } | undefined;
-    distribution?: {
-        mean: number;
-        stdDev: number;
-        count: number;
-        min: number;
-        max: number;
-        hasVariance: boolean;
-    } | null | undefined;
-}>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
 export type AgentTrustEnvelope = z.infer<typeof AgentTrustEnvelopeSchema>;
 export declare function computeScoreDistribution(scores: number[], options?: {
     minScoreStdDev?: number;

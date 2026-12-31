@@ -20,7 +20,7 @@ const SEVERITY_PENALTY: Record<SubmissionCheckResult["severity"], number> = {
 
 export const VerdictPenaltySchema = z.object({
   total_score: z.number().min(0),
-  factor_scores: z.record(z.number().min(0)),
+  factor_scores: z.record(z.string(), z.number().min(0)),
   semantics: z.literal(PENALTY_SEMANTICS),
 });
 export type VerdictPenalty = z.infer<typeof VerdictPenaltySchema>;
@@ -28,7 +28,7 @@ export type VerdictPenalty = z.infer<typeof VerdictPenaltySchema>;
 export const VerdictRiskSchema = z.object({
   score: z.number().min(0).max(100),
   semantics: z.literal(RISK_SEMANTICS),
-  factors: z.record(z.number().min(0).max(100)),
+  factors: z.record(z.string(), z.number().min(0).max(100)),
 });
 export type VerdictRisk = z.infer<typeof VerdictRiskSchema>;
 
@@ -39,7 +39,7 @@ export const VerdictTrustProfileSchema = z.object({
   profile: z.enum(["fast-track", "standard", "probation"]).optional(),
   strictness: z.enum(["baseline", "elevated", "strict"]),
   reason: z.string(),
-  factors: z.record(z.number()).optional(),
+  factors: z.record(z.string(), z.number()).optional(),
 });
 export type VerdictTrustProfile = z.infer<typeof VerdictTrustProfileSchema>;
 
