@@ -20,7 +20,7 @@ export const TrustFeedbackEventSchema = z.object({
     outcome: TrustFeedbackOutcome,
     remediation_rounds: z.number().int().min(0).optional(),
     observed_at: z.string(),
-    metadata: z.record(z.unknown()).optional(),
+    metadata: z.record(z.string(), z.unknown()).optional(),
 });
 export const TrustFeedbackBatchSchema = z.object({
     schema: z.literal(AGENT_TRUST_FEEDBACK_SCHEMA),

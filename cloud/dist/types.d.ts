@@ -1,6 +1,10 @@
 import { z } from "zod";
 import type { PlanTier } from "./billing.js";
-export declare const GateDecision: z.ZodEnum<["allow", "warn", "block"]>;
+export declare const GateDecision: z.ZodEnum<{
+    allow: "allow";
+    warn: "warn";
+    block: "block";
+}>;
 export declare const EvaluationPayload: z.ZodObject<{
     id: z.ZodString;
     repoId: z.ZodString;
@@ -9,132 +13,71 @@ export declare const EvaluationPayload: z.ZodObject<{
     healthScore: z.ZodNumber;
     riskScore: z.ZodNumber;
     sizeScore: z.ZodOptional<z.ZodNumber>;
-    gateDecision: z.ZodEnum<["allow", "warn", "block"]>;
-    healthChecks: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    riskFactors: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    sizeFactors: z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    files: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    gateDecision: z.ZodEnum<{
+        allow: "allow";
+        warn: "warn";
+        block: "block";
+    }>;
+    healthChecks: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    riskFactors: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    sizeFactors: z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    files: z.ZodOptional<z.ZodArray<z.ZodString>>;
     evaluationMs: z.ZodNumber;
     reportUrl: z.ZodOptional<z.ZodString>;
     environment: z.ZodOptional<z.ZodString>;
     releaseReady: z.ZodOptional<z.ZodBoolean>;
-    releaseReadyReasons: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    releaseReadyReasons: z.ZodOptional<z.ZodArray<z.ZodString>>;
     gateMode: z.ZodOptional<z.ZodString>;
     ci: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-}, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-    id: z.ZodString;
-    repoId: z.ZodString;
-    commitSha: z.ZodString;
-    prNumber: z.ZodOptional<z.ZodNumber>;
-    healthScore: z.ZodNumber;
-    riskScore: z.ZodNumber;
-    sizeScore: z.ZodOptional<z.ZodNumber>;
-    gateDecision: z.ZodEnum<["allow", "warn", "block"]>;
-    healthChecks: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    riskFactors: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    sizeFactors: z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    files: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
-    evaluationMs: z.ZodNumber;
-    reportUrl: z.ZodOptional<z.ZodString>;
-    environment: z.ZodOptional<z.ZodString>;
-    releaseReady: z.ZodOptional<z.ZodBoolean>;
-    releaseReadyReasons: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
-    gateMode: z.ZodOptional<z.ZodString>;
-    ci: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-    context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-}, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-    id: z.ZodString;
-    repoId: z.ZodString;
-    commitSha: z.ZodString;
-    prNumber: z.ZodOptional<z.ZodNumber>;
-    healthScore: z.ZodNumber;
-    riskScore: z.ZodNumber;
-    sizeScore: z.ZodOptional<z.ZodNumber>;
-    gateDecision: z.ZodEnum<["allow", "warn", "block"]>;
-    healthChecks: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    riskFactors: z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    sizeFactors: z.ZodOptional<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>, "many">>;
-    files: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
-    evaluationMs: z.ZodNumber;
-    reportUrl: z.ZodOptional<z.ZodString>;
-    environment: z.ZodOptional<z.ZodString>;
-    releaseReady: z.ZodOptional<z.ZodBoolean>;
-    releaseReadyReasons: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
-    gateMode: z.ZodOptional<z.ZodString>;
-    ci: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-    context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-}, z.ZodTypeAny, "passthrough">>;
+}, z.core.$loose>;
 export type EvaluationPayload = z.infer<typeof EvaluationPayload>;
 export declare const DeployEventPayload: z.ZodObject<{
     deploymentId: z.ZodString;
     environment: z.ZodString;
-    status: z.ZodEnum<["success", "failure", "cancelled"]>;
+    status: z.ZodEnum<{
+        success: "success";
+        failure: "failure";
+        cancelled: "cancelled";
+    }>;
     durationMs: z.ZodOptional<z.ZodNumber>;
     url: z.ZodOptional<z.ZodString>;
     timestamp: z.ZodString;
-    source: z.ZodOptional<z.ZodEnum<["vercel", "generic"]>>;
+    source: z.ZodOptional<z.ZodEnum<{
+        vercel: "vercel";
+        generic: "generic";
+    }>>;
     repoId: z.ZodOptional<z.ZodString>;
     commitSha: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    status: "success" | "failure" | "cancelled";
-    environment: string;
-    deploymentId: string;
-    timestamp: string;
-    repoId?: string | undefined;
-    commitSha?: string | undefined;
-    source?: "vercel" | "generic" | undefined;
-    durationMs?: number | undefined;
-    url?: string | undefined;
-}, {
-    status: "success" | "failure" | "cancelled";
-    environment: string;
-    deploymentId: string;
-    timestamp: string;
-    repoId?: string | undefined;
-    commitSha?: string | undefined;
-    source?: "vercel" | "generic" | undefined;
-    durationMs?: number | undefined;
-    url?: string | undefined;
-}>;
+}, z.core.$strip>;
 export type DeployEventPayload = z.infer<typeof DeployEventPayload>;
-export declare const FeedbackDisposition: z.ZodEnum<["false_positive", "true_positive", "dismissed"]>;
+export declare const FeedbackDisposition: z.ZodEnum<{
+    false_positive: "false_positive";
+    true_positive: "true_positive";
+    dismissed: "dismissed";
+}>;
 export declare const FeedbackPayload: z.ZodObject<{
     detector: z.ZodString;
-    disposition: z.ZodEnum<["false_positive", "true_positive", "dismissed"]>;
+    disposition: z.ZodEnum<{
+        false_positive: "false_positive";
+        true_positive: "true_positive";
+        dismissed: "dismissed";
+    }>;
     repo: z.ZodOptional<z.ZodString>;
     reason: z.ZodOptional<z.ZodString>;
     evaluationId: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    detector: string;
-    disposition: "false_positive" | "true_positive" | "dismissed";
-    repo?: string | undefined;
-    reason?: string | undefined;
-    evaluationId?: string | undefined;
-}, {
-    detector: string;
-    disposition: "false_positive" | "true_positive" | "dismissed";
-    repo?: string | undefined;
-    reason?: string | undefined;
-    evaluationId?: string | undefined;
-}>;
+}, z.core.$strip>;
 export type FeedbackPayload = z.infer<typeof FeedbackPayload>;
 export declare const DigestSubscribePayload: z.ZodObject<{
     enabled: z.ZodBoolean;
-    channel: z.ZodEnum<["slack", "email", "webhook"]>;
+    channel: z.ZodEnum<{
+        slack: "slack";
+        email: "email";
+        webhook: "webhook";
+    }>;
     destination: z.ZodString;
     fpThreshold: z.ZodDefault<z.ZodNumber>;
-}, "strip", z.ZodTypeAny, {
-    enabled: boolean;
-    channel: "slack" | "email" | "webhook";
-    destination: string;
-    fpThreshold: number;
-}, {
-    enabled: boolean;
-    channel: "slack" | "email" | "webhook";
-    destination: string;
-    fpThreshold?: number | undefined;
-}>;
+}, z.core.$strip>;
 export type DigestSubscribePayload = z.infer<typeof DigestSubscribePayload>;
 /** Caller-editable org settings. `plan` and `seats` are deliberately absent:
  *  they are billing state and must not be self-service (`plan` is written only
@@ -143,35 +86,14 @@ export type DigestSubscribePayload = z.infer<typeof DigestSubscribePayload>;
 export declare const OrgSettingsPatch: z.ZodObject<{
     sso: z.ZodOptional<z.ZodObject<{
         enabled: z.ZodBoolean;
-        provider: z.ZodEnum<["saml", "oidc"]>;
+        provider: z.ZodEnum<{
+            saml: "saml";
+            oidc: "oidc";
+        }>;
         issuerUrl: z.ZodOptional<z.ZodString>;
         clientId: z.ZodOptional<z.ZodString>;
-    }, "strip", z.ZodTypeAny, {
-        enabled: boolean;
-        provider: "saml" | "oidc";
-        issuerUrl?: string | undefined;
-        clientId?: string | undefined;
-    }, {
-        enabled: boolean;
-        provider: "saml" | "oidc";
-        issuerUrl?: string | undefined;
-        clientId?: string | undefined;
-    }>>;
-}, "strict", z.ZodTypeAny, {
-    sso?: {
-        enabled: boolean;
-        provider: "saml" | "oidc";
-        issuerUrl?: string | undefined;
-        clientId?: string | undefined;
-    } | undefined;
-}, {
-    sso?: {
-        enabled: boolean;
-        provider: "saml" | "oidc";
-        issuerUrl?: string | undefined;
-        clientId?: string | undefined;
-    } | undefined;
-}>;
+    }, z.core.$strip>>;
+}, z.core.$strict>;
 export type OrgSettingsPatch = z.infer<typeof OrgSettingsPatch>;
 export interface StoredEvaluation extends EvaluationPayload {
     orgId: string;

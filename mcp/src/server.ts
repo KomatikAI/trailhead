@@ -2003,6 +2003,7 @@ server.tool(
         retired_route_allowlist: z.array(z.string()).optional(),
         detectors: z
           .record(
+            z.string(),
             z.object({
               enabled: z.boolean().optional(),
               severity: z.enum(["block", "warn", "advisory", "blocking"]).optional(),

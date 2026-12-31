@@ -1451,7 +1451,7 @@ server.tool("validate-submission", "Run Gate 1 submission checks (including Phas
         auth_route_helpers: z.array(z.string()).optional(),
         retired_route_allowlist: z.array(z.string()).optional(),
         detectors: z
-            .record(z.object({
+            .record(z.string(), z.object({
             enabled: z.boolean().optional(),
             severity: z.enum(["block", "warn", "advisory", "blocking"]).optional(),
             file_globs: z.array(z.string()).optional(),
