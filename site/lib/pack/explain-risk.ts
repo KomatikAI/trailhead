@@ -1,4 +1,8 @@
-import { computeRiskScore, type FileInfo } from "../../../src/risk-engine";
+import {
+  computeRiskScore,
+  isSensitiveFile,
+  type FileInfo,
+} from "../../../src/risk-engine";
 import tool from "./risk-tool.json";
 
 export function record(value: unknown): value is Record<string, unknown> {
@@ -52,6 +56,43 @@ function count(n: number, unit: string) {
   return String(n) + " " + unit + (n === 1 ? "" : "s");
 }
 
+// Suggest a review only for areas the canonical scorer actually flagged.
+// No supplied name, patch, inference about a defect or release verdict is
+// returned. Deduplicate repeated paths and keep the summary bounded.
+const reviewAreas: ReadonlyArray<[RegExp, string]> = [
+  [
+    /(?:^|\/)(?:billing|payment)/i,
+    "The names suggest billing changes. Check invoice totals and receipts.",
+  ],
+  [
+    /(?:^|\/)(?:auth|security)/i,
+    "Account access may change. Check sign-in and what each role can see.",
+  ],
+  [
+    /(?:^|\/)migrations\//i,
+    "Stored data may change. Try the migration on a copy and compare saved records.",
+  ],
+  [
+    /(?:^|\/)webhook/i,
+    "Incoming events may be affected. Check duplicate and delayed deliveries.",
+  ],
+  [
+    /(?:^|\/)(?:infrastructure\/|\.github\/workflows\/)/i,
+    "Build or deployment steps may change. Check the preview before release.",
+  ],
+  [
+    /(?:^|\/)(?:secrets|\.env)/i,
+    "Configuration may change. Check which environments rely on these settings.",
+  ],
+];
+
+function reviewAdvice(files: FileInfo[]) {
+  const flagged = files.filter((file) => isSensitiveFile(file.filename));
+  return reviewAreas
+    .filter(([pattern]) => flagged.some((file) => pattern.test(file.filename)))
+    .map(([, advice]) => advice);
+}
+
 // The same pure scorer used by the Action and local MCP. Only aggregate values
 // cross back to Pack. In particular, factor.detail can contain filenames.
 export function explainRisk(input: unknown) {
@@ -64,6 +105,11 @@ export function explainRisk(input: unknown) {
   ];
   for (const { type, detail } of factors) {
     if (type === "sensitive_files" && typeof detail?.count === "number") {
+      const areas = reviewAdvice(files);
+      if (areas.length) {
+        notes.push(...areas);
+        continue;
+      }
       notes.push(
         count(detail.count, "file") +
           (detail.count === 1 ? " has" : " have") +
@@ -77,8 +123,8 @@ export function explainRisk(input: unknown) {
     ) {
       notes.push(
         detail.testFiles === 0
-          ? "The change includes source files but no test files."
-          : "The change includes " +
+          ? "Source files are listed without any test files."
+          : "The list includes " +
               count(detail.testFiles, "test file") +
               " for " +
               count(detail.sourceFiles, "source file") +

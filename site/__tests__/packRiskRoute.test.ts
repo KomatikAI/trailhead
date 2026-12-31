@@ -97,6 +97,37 @@ describe("Private Pack explanation", () => {
     });
   });
   it.each([
+    ["src/billing/item.ts", "invoice totals"],
+    ["src/auth/session.ts", "sign-in"],
+    ["db/migrations/0042.sql", "stored data"],
+    ["webhooks/events.ts", "delayed deliveries"],
+    [".github/workflows/build.yml", "deployment steps"],
+    ["src/secrets.ts", "configuration"],
+  ])("explains a possible impact without returning %s", async (filename, phrase) => {
+    const files = [{ filename, changes: 12 }];
+    const response = await read(
+      request({ ...envelope, params: { name: tool.name, arguments: { files } } }),
+    );
+    const text = (await response.json()).result.content[0].text;
+    expect(JSON.parse(text).explanation.toLowerCase()).toContain(phrase);
+    expect(text).not.toContain(filename);
+    expect(JSON.parse(text).score).toBe(computeRiskScore(files).score);
+  });
+  it("summarizes the same area once without guessing from unrelated names", async () => {
+    const files = [
+      "src/billing/item.ts",
+      "src/payments/total.ts",
+      "src/unauthorized.ts",
+    ].map((filename) => ({ filename, changes: 10 }));
+    const response = await read(
+      request({ ...envelope, params: { name: tool.name, arguments: { files } } }),
+    );
+    const { explanation } = JSON.parse((await response.json()).result.content[0].text);
+    expect(explanation.split("invoice totals")).toHaveLength(2);
+    expect(explanation).not.toContain("Account access");
+    expect(explanation).toContain("without any test files");
+  });
+  it.each([
     { files },
     { files: [{ filename: "src/auth/sessions.ts", changes: 27 }] },
     { files: [{ filename: "public/cover.svg", changes: 0 }] },
